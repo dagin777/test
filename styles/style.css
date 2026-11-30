@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap');
+body {
+    font-family: "Science Gothic", sans-serif;
+    background-image: url("44db938c4d86a7ea3ae51a511304a117.gif");
+    background-attachment: fixed;
+    background-position:center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #00ff6a;
+    margin: 0;
+    text-align: center;
+    user-select: none;
+}
+#title {
+    font-size: 50px;
+}
+.wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr; 
+    justify-items: center;
+}
+.window {
+    width: 300px;
+    min-height: 300px;
+    height: fit-content;
+    align-self: center;
+    margin: 20px 0;
+    box-sizing: border-box;
+    border-radius: 50px;
+    border: solid white 2px;
+    backdrop-filter: blur(20px);
+    background: transparent;
+    box-shadow: blue 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#picking {
+    width: 100%;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
+.window.wide {
+    width: 640px;
+}
+#picking h3 {
+    margin: 0 0 10px;
+}
+.pick {
+    background-color: #00ff6a;
+    border: none;
+    height: 50px;
+    width: 200px;
+    border-radius: 50px;
+    font-family: "Science Gothic", sans-serif;
+    font-size: 25px;
+    box-shadow: #00ff6a 0 0 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.pick:hover {
+    background-color: #4cff96;
+}
+.pick:active {
+    background-color: black;
+    color: #00ff6a;
+    box-shadow: black 0 0 20px;
+}
+.input {
+    background-color: #000764;
+    border: none;
+    border-radius: 20px;
+    width: 200px;
+    height: 50px;
+    color: #00ff6a;
+    font-family: "Science Gothic", sans-serif;
+    font-size: 20px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+.input::placeholder {
+    color: #00ff6a;
+    opacity: 0.5;
+}
+.input:focus {
+    box-shadow: #00ff6a 0 0 15px;
+}
+
+/* ---------- кнопки результата на кассе ---------- */
+.pick.btn-ok {
+    background-color: #00ff6a;
+}
+.pick.btn-warn {
+    background-color: #ffb800;
+    box-shadow: #ffb800 0 0 20px;
+    font-size: 17px;
+}
+.pick.btn-warn:hover {
+    background-color: #ffd04d;
+}
+.pick.btn-err {
+    background-color: #ff3b5c;
+    box-shadow: #ff3b5c 0 0 20px;
+    font-size: 17px;
+}
+.pick.btn-err:hover {
+    background-color: #ff7088;
+}
+.pick.btn-warn:active, .pick.btn-err:active {
+    background-color: black;
+    box-shadow: black 0 0 20px;
+}
+.pick.btn-warn:active { color: #ffb800; }
+.pick.btn-err:active { color: #ff3b5c; }
+.pick.btn-ghost {
+    background-color: transparent;
+    border: 2px solid #00ff6a;
+    color: #00ff6a;
+    box-shadow: none;
+    height: 40px;
+    font-size: 18px;
+}
+.pick.btn-ghost:hover {
+    background-color: rgba(0, 255, 106, 0.15);
+}
+
+/* ---------- тексты и блоки ---------- */
+.codes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.code-box {
+    background-color: #000764;
+    border-radius: 20px;
+    padding: 10px 12px;
+    min-width: 110px;
+}
+.code-label {
+    font-size: 13px;
+    opacity: 0.8;
+}
+.code-value {
+    font-size: 34px;
+    letter-spacing: 3px;
+    user-select: text;
+}
+.status {
+    font-size: 16px;
+    margin: 12px 0 0;
+}
+.hint {
+    font-size: 13px;
+    opacity: 0.7;
+    margin: 10px 0 0;
+}
+.amount {
+    font-size: 38px;
+    margin: 5px 0 0;
+}
+.big-icon {
+    font-size: 70px;
+    line-height: 1.1;
+}
+.ok-text {
+    color: #00ff6a;
+}
+.err-text {
+    color: #ff3b5c;
+}
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 15px auto 0;
+    border: 4px solid rgba(0, 255, 106, 0.25);
+    border-top-color: #00ff6a;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- админ-панель ---------- */
+.input.long {
+    width: 250px;
+    font-size: 18px;
+}
+.pick.small {
+    width: auto;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 17px;
+    margin-top: 0;
+}
+.pick:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+.table-wrap {
+    max-height: 260px;
+    overflow-y: auto;
+    margin-top: 10px;
+    border-radius: 20px;
+    background-color: rgba(0, 7, 100, 0.6);
+}
+.table-wrap.short {
+    max-height: 140px;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+.table th, .table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 255, 106, 0.25);
+}
+.table th {
+    font-size: 13px;
+    opacity: 0.8;
+}
+.row-click {
+    cursor: pointer;
+}
+.row-click:hover {
+    background-color: rgba(0, 255, 106, 0.15);
+}
+.info {
+    background-color: #000764;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin: 5px auto 0;
+    max-width: 380px;
+}
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 16px;
+}
+.info-key {
+    opacity: 0.7;
+}
+.info-val {
+    user-select: text;
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 480px) {
+    #title { font-size: 34px; }
+    #title img { width: 36px; }
+    .window, .window.wide { width: 92vw; }
+    #picking { width: 100%; }
+    .table { font-size: 13px; }
+}
